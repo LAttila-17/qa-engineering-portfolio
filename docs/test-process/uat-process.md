@@ -1,6 +1,6 @@
 # Alpha / UAT Test Process
 
-I designed this process in 2021, when I was the Alpha Test Lead for an enterprise telematics product line. It covered software releases and hardware releases (GPS/fleet devices), and the company used it for several years.
+I started building this process in 2019, when I became the Alpha Test Lead for an enterprise telematics product line, and refined it over the following years. In February 2021 it became a formal company procedure. It covered software releases and hardware releases (GPS/fleet devices), and the company used it for several years.
 
 This is a generalized version. Company-specific roles, tools and document references are left out.
 

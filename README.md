@@ -32,7 +32,7 @@ This is currently the **main highlight project**
 
 🔗 [`docs/test-process/uat-process.md`](./docs/test-process/uat-process.md)
 
-- The alpha / UAT process I designed in 2021 for software and hardware releases
+- The alpha / UAT process I built from 2019 and formalized in 2021, for software and hardware releases
 - Roles, steps and the go / no-go decision in one swimlane diagram
 - Used by the company for several years
 

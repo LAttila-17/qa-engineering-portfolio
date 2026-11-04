@@ -11,7 +11,7 @@
 
   <!-- Title -->
   <text x="20" y="48" font-size="28" font-weight="700" fill="#222">Alpha / UAT test process</text>
-  <text x="1580" y="48" font-size="16" fill="#666" text-anchor="end">software and hardware releases · 2021</text>
+  <text x="1580" y="48" font-size="16" fill="#666" text-anchor="end">software and hardware releases · 2019-2021</text>
 
   <!-- Grid: lanes and phases -->
   <g stroke="#9AA0A6" stroke-width="1" fill="none">
@@ -121,5 +121,5 @@
     <line x1="110" y1="962" x2="146" y2="962" stroke="#666" stroke-width="1.3" stroke-dasharray="5 4"/>
     <text x="154" y="967">collaboration</text>
   </g>
-  <text x="1580" y="967" font-size="14" fill="#555" text-anchor="end">Attila Lőrincz · designed this process in 2021, it stayed in use for several years</text>
+  <text x="1580" y="967" font-size="14" fill="#555" text-anchor="end">Attila Lőrincz · built this process from 2019, refined it for years, formalized it in 2021</text>
 </svg>
