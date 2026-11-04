@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: ubuntu-latest moved to Ubuntu 26 (Oct 2026), which Playwright 1.59 does not support yet
 
     steps:
       - name: Checkout repository
