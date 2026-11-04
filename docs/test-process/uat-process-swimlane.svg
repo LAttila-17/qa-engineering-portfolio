@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0E7C86"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="20" y="48" font-size="28" font-weight="700" fill="#222">Alpha / UAT test process</text>
+  <text x="1580" y="48" font-size="16" fill="#666" text-anchor="end">software and hardware releases · 2021</text>
+
+  <!-- Grid: lanes and phases -->
+  <g stroke="#9AA0A6" stroke-width="1" fill="none">
+    <rect x="20" y="90" width="1560" height="840"/>
+    <line x1="200" y1="90" x2="200" y2="930"/>
+    <line x1="20" y1="130" x2="1580" y2="130"/>
+    <line x1="20" y1="330" x2="1580" y2="330"/>
+    <line x1="20" y1="530" x2="1580" y2="530"/>
+    <line x1="20" y1="730" x2="1580" y2="730"/>
+  </g>
+  <g stroke="#C8CCD0" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="545" y1="90" x2="545" y2="930"/>
+    <line x1="890" y1="90" x2="890" y2="930"/>
+    <line x1="1235" y1="90" x2="1235" y2="930"/>
+  </g>
+  <rect x="20.5" y="90.5" width="179" height="39" fill="#EEF0F2"/>
+  <rect x="200.5" y="90.5" width="1379" height="39" fill="#F6F7F8"/>
+  <g font-size="17" font-weight="700" fill="#333" text-anchor="middle">
+    <text x="372" y="117">1. Plan</text>
+    <text x="717" y="117">2. Prepare</text>
+    <text x="1062" y="117">3. Test</text>
+    <text x="1407" y="117">4. Decide</text>
+  </g>
+  <g fill="#EEF0F2">
+    <rect x="20.5" y="130.5" width="179" height="199"/>
+    <rect x="20.5" y="330.5" width="179" height="199"/>
+    <rect x="20.5" y="530.5" width="179" height="199"/>
+    <rect x="20.5" y="730.5" width="179" height="199"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#333" text-anchor="middle">
+    <text x="110" y="226">Management</text>
+    <text x="110" y="426">UAT lead</text>
+    <text x="110" y="618">UAT team</text>
+    <text x="110" y="640" font-size="13" font-weight="400" fill="#666">(product + customer</text>
+    <text x="110" y="656" font-size="13" font-weight="400" fill="#666">know-how)</text>
+    <text x="110" y="826">Product owner</text>
+  </g>
+
+  <!-- Boxes -->
+  <g fill="#FFFFFF" stroke="#333" stroke-width="1.5">
+    <rect x="262" y="190" width="220" height="80" rx="6"/>  <!-- A -->
+    <rect x="262" y="390" width="220" height="80" rx="6"/>  <!-- B -->
+    <rect x="262" y="590" width="220" height="80" rx="6"/>  <!-- C -->
+    <rect x="607" y="390" width="220" height="80" rx="6"/>  <!-- E -->
+    <rect x="597" y="770" width="240" height="120" rx="6"/> <!-- D -->
+    <rect x="952" y="590" width="220" height="80" rx="6"/>  <!-- F -->
+    <rect x="952" y="790" width="220" height="80" rx="6"/>  <!-- G -->
+    <rect x="952" y="390" width="220" height="80" rx="6" stroke-dasharray="6 4"/> <!-- H -->
+    <rect x="1250" y="380" width="200" height="100" rx="6"/> <!-- I -->
+  </g>
+  <rect x="262" y="190" width="6" height="80" fill="#0E7C86"/>
+
+  <g font-size="16" fill="#222" text-anchor="middle">
+    <text x="372"><tspan x="372" y="225">Plan approved.</tspan><tspan x="372" y="247">Is a UAT needed?</tspan></text>
+    <text><tspan x="372" y="425">Pick the testers</tspan><tspan x="372" y="447">for this release</tspan></text>
+    <text><tspan x="372" y="625">Join sprint demos,</tspan><tspan x="372" y="647">share notes</tspan></text>
+    <text><tspan x="717" y="425">Brief the team:</tspan><tspan x="717" y="447">focus, order, deadline</tspan></text>
+    <text><tspan x="717" y="802">SW: test environment,</tspan><tspan x="717" y="824">test data, release notes</tspan><tspan x="717" y="852">HW: test units installed</tspan><tspan x="717" y="874">next to customer devices</tspan></text>
+    <text><tspan x="1062" y="625">Run the scenarios,</tspan><tspan x="1062" y="647">report findings</tspan></text>
+    <text><tspan x="1062" y="825">Confirm the finding,</tspan><tspan x="1062" y="847">give a fix date</tspan></text>
+    <text><tspan x="1062" y="425">Review meetings</tspan><tspan x="1062" y="447" fill="#666" font-size="14">weekly or every 2 weeks</tspan></text>
+    <text><tspan x="1350" y="413">Closing meeting:</tspan><tspan x="1350" y="435">bug + feature list,</tspan><tspan x="1350" y="457">recommendation</tspan></text>
+  </g>
+
+  <!-- Decision -->
+  <polygon points="1350,170 1412,230 1350,290 1288,230" fill="#E6F4F5" stroke="#0E7C86" stroke-width="1.8"/>
+  <text x="1350" y="227" font-size="15" font-weight="700" fill="#0E7C86" text-anchor="middle">Go /</text>
+  <text x="1350" y="245" font-size="15" font-weight="700" fill="#0E7C86" text-anchor="middle">no-go?</text>
+  <rect x="1460" y="160" width="108" height="44" rx="22" fill="#0E7C86"/>
+  <text x="1514" y="188" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Release</text>
+  <rect x="1440" y="256" width="128" height="44" rx="6" fill="#FFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="1504" y="283" font-size="15" fill="#B45309" text-anchor="middle">Change request</text>
+
+  <!-- Flow arrows -->
+  <g stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arr)">
+    <path d="M372,270 V388"/>                       <!-- A -> B -->
+    <path d="M372,470 V588"/>                       <!-- B -> C -->
+    <path d="M482,430 H605"/>                       <!-- B -> E -->
+    <path d="M717,770 V472"/>                       <!-- D -> E -->
+    <path d="M482,630 H950"/>                       <!-- C -> F -->
+    <path d="M827,430 H900 V630 H950" marker-end="none"/>
+    <path d="M1040,670 V788"/>                      <!-- F -> G finding -->
+    <path d="M1084,790 V672"/>                      <!-- G -> F fix -->
+    <path d="M1172,630 H1210 V430 H1248"/>          <!-- F -> I -->
+    <path d="M1350,380 V292"/>                      <!-- I -> decision -->
+  </g>
+  <g stroke="#0E7C86" stroke-width="1.6" fill="none" marker-end="url(#arrT)">
+    <path d="M1412,230 L1440,230 L1458,186"/>
+    <path d="M1412,230 L1430,230 L1438,266"/>
+  </g>
+  <g stroke="#666" stroke-width="1.3" fill="none" stroke-dasharray="5 4">
+    <path d="M1062,470 V590"/>                      <!-- review meetings with team -->
+    <path d="M1172,830 H1350 V482"/>                <!-- PO joins evaluation -->
+  </g>
+  <g font-size="13" fill="#555">
+    <text x="1030" y="735" text-anchor="end">finding</text>
+    <text x="1094" y="735">fix</text>
+    <text x="1186" y="856">evaluated together vs.</text>
+    <text x="1186" y="874">requirements + acceptance criteria</text>
+    <text x="490" y="622">demo notes</text>
+  </g>
+
+  <!-- Legend / footer -->
+  <g font-size="13" fill="#555">
+    <line x1="20" y1="962" x2="56" y2="962" stroke="#333" stroke-width="1.6"/>
+    <text x="64" y="967">flow</text>
+    <line x1="110" y1="962" x2="146" y2="962" stroke="#666" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="154" y="967">collaboration</text>
+  </g>
+  <text x="1580" y="967" font-size="14" fill="#555" text-anchor="end">Attila Lőrincz · designed this process in 2021, it stayed in use for several years</text>
+</svg>

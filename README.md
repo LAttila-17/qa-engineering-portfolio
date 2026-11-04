@@ -28,6 +28,16 @@ This portfolio is structured into multiple areas of QA engineering:
 
 This is currently the **main highlight project**
 
+### Test Process Design (Alpha / UAT)
+
+🔗 [`docs/test-process/uat-process.md`](./docs/test-process/uat-process.md)
+
+- The alpha / UAT process I designed in 2021 for software and hardware releases
+- Roles, steps and the go / no-go decision in one swimlane diagram
+- Used by the company for several years
+
+[![Alpha / UAT test process](./docs/images/uat-process-swimlane.png)](./docs/test-process/uat-process.md)
+
 ---
 
 ## E2E Flow Preview
@@ -81,7 +91,7 @@ The test:
 This portfolio will expand with:
 
 - API testing (advanced scenarios, contract testing)
-- Test strategy & test planning examples
+- Test strategy & test planning examples (first one: [Alpha / UAT process](./docs/test-process/uat-process.md))
 - Bug reports and real-world QA documentation
 - Performance / load testing
 - Test data management strategies
