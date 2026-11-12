@@ -66,7 +66,7 @@
 
   <g font-size="16" fill="#222" text-anchor="middle">
     <text x="372"><tspan x="372" y="225">Plan approved.</tspan><tspan x="372" y="247">Is a UAT needed?</tspan></text>
-    <text><tspan x="372" y="425">Pick the testers</tspan><tspan x="372" y="447">for this release</tspan></text>
+    <text><tspan x="372" y="425">Request testers from</tspan><tspan x="372" y="447">the department heads</tspan></text>
     <text><tspan x="372" y="625">Join sprint demos,</tspan><tspan x="372" y="647">share notes</tspan></text>
     <text><tspan x="717" y="425">Brief the team:</tspan><tspan x="717" y="447">focus, order, deadline</tspan></text>
     <text><tspan x="717" y="802">SW: test environment,</tspan><tspan x="717" y="824">test data, release notes</tspan><tspan x="717" y="852">HW: test units installed</tspan><tspan x="717" y="874">next to customer devices</tspan></text>

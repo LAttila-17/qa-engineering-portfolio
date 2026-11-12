@@ -14,7 +14,7 @@ How do we know a release is really ready for our customers? The process gives a 
 
 **1. Plan**
 - When a development plan is approved, management decides whether the release needs a UAT round, and the test window is estimated at the same time.
-- The UAT lead picks the testers for that release. They are colleagues who know the product or the customers, not only QA people. The team can change from release to release.
+- The UAT lead asks the department heads for the number of testers the release needs, and they assign colleagues who know the product or the customers, not only QA people. The team can change from release to release.
 - One team member follows the sprint demos and shares notes, so the testers have seen the feature before they test it.
 
 **2. Prepare**
