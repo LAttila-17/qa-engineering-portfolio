@@ -38,6 +38,17 @@ This is currently the **main highlight project**
 
 [![Alpha / UAT test process](./docs/images/uat-process-swimlane.png)](./docs/test-process/uat-process.md)
 
+### Mobile Game Quality Pipeline (Flutter / Android)
+
+🔗 [`mobile-game-qa`](./mobile-game-qa) · 📊 [Live results page](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/)
+
+- A mobile game built with an AI coding agent (Claude Code): I own the requirements, the rules, the gates and the testing
+- 5,000+ unit and widget tests, golden tests, and an integration suite on a real Android phone before every sprint closes
+- A sprint gate script that fails the sprint when a proof is missing
+- Every escaped defect becomes a rule and a check
+
+[![Mobile game quality pipeline](./docs/images/mobile-game-quality-pipeline.png)](./mobile-game-qa)
+
 ---
 
 ## E2E Flow Preview
@@ -63,6 +74,7 @@ The test:
 - API + UI + E2E integration
 - CI/CD knowledge and implementation
 - Practical problem-solving (test stability, data handling)
+- Quality gates for code written by an AI agent (mobile, real device testing)
 
 ---
 
@@ -74,6 +86,7 @@ The test:
 - GitHub Actions (**CI/CD**)
 - REST APIs
 - Mock services (Express.js)
+- Flutter / Dart, Android, adb (mobile game project)
 
 ---
 

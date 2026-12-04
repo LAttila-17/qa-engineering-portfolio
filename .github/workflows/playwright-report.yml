@@ -2,6 +2,12 @@ name: Publish Playwright Report
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mobile-game-qa/**'
+      - 'docs/images/mobile-game-quality-pipeline.png'
+      - '.github/workflows/playwright-report.yml'
   schedule:
     - cron: '0 3 * * *'
 
@@ -52,6 +58,14 @@ jobs:
       - name: Check report
         run: ls -la playwright-report
         working-directory: automation/playwright
+
+      - name: Add the mobile game results page
+        if: always()
+        working-directory: .
+        run: |
+          mkdir -p automation/playwright/playwright-report/mobile-game-qa
+          cp mobile-game-qa/dashboard/index.html mobile-game-qa/dashboard/snapshot.json automation/playwright/playwright-report/mobile-game-qa/
+          cp docs/images/mobile-game-quality-pipeline.png automation/playwright/playwright-report/mobile-game-qa/
 
       - name: Upload to GitHub Pages
         if: always()

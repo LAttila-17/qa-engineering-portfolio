@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0E7C86"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1060" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="20" y="48" font-size="28" font-weight="700" fill="#222">Mobile game quality pipeline</text>
+  <text x="1580" y="48" font-size="16" fill="#666" text-anchor="end">Flutter / Android · code written by an AI engineer · 2026</text>
+
+  <!-- Grid: lanes and phases -->
+  <g stroke="#9AA0A6" stroke-width="1" fill="none">
+    <rect x="20" y="90" width="1560" height="920"/>
+    <line x1="200" y1="90" x2="200" y2="1010"/>
+    <line x1="20" y1="130" x2="1580" y2="130"/>
+    <line x1="20" y1="306" x2="1580" y2="306"/>
+    <line x1="20" y1="482" x2="1580" y2="482"/>
+    <line x1="20" y1="658" x2="1580" y2="658"/>
+    <line x1="20" y1="834" x2="1580" y2="834"/>
+  </g>
+  <g stroke="#C8CCD0" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="545" y1="90" x2="545" y2="1010"/>
+    <line x1="890" y1="90" x2="890" y2="1010"/>
+    <line x1="1235" y1="90" x2="1235" y2="1010"/>
+  </g>
+  <rect x="20.5" y="90.5" width="179" height="39" fill="#EEF0F2"/>
+  <rect x="200.5" y="90.5" width="1379" height="39" fill="#F6F7F8"/>
+  <g font-size="17" font-weight="700" fill="#333" text-anchor="middle">
+    <text x="372" y="117">1. Define</text>
+    <text x="717" y="117">2. Build</text>
+    <text x="1062" y="117">3. Verify</text>
+    <text x="1407" y="117">4. Accept</text>
+  </g>
+  <g fill="#EEF0F2">
+    <rect x="20.5" y="130.5" width="179" height="175"/>
+    <rect x="20.5" y="306.5" width="179" height="175"/>
+    <rect x="20.5" y="482.5" width="179" height="175"/>
+    <rect x="20.5" y="658.5" width="179" height="175"/>
+    <rect x="20.5" y="834.5" width="179" height="175"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#333" text-anchor="middle">
+    <text x="110" y="214">Me</text>
+    <text x="110" y="236" font-size="13" font-weight="400" fill="#666">(QA lead, product owner)</text>
+    <text x="110" y="390">AI engineer</text>
+    <text x="110" y="412" font-size="13" font-weight="400" fill="#666">(Claude Code)</text>
+    <text x="110" y="566">Local gates</text>
+    <text x="110" y="588" font-size="13" font-weight="400" fill="#666">(dev machine)</text>
+    <text x="110" y="742">Real devices</text>
+    <text x="110" y="764" font-size="13" font-weight="400" fill="#666">(Android phone, emulators)</text>
+    <text x="110" y="918">GitHub Actions</text>
+    <text x="110" y="940" font-size="13" font-weight="400" fill="#666">(on every push)</text>
+  </g>
+
+  <!-- Boxes -->
+  <g fill="#FFFFFF" stroke="#333" stroke-width="1.5">
+    <rect x="252" y="170" width="240" height="96" rx="6"/>   <!-- A rules -->
+    <rect x="597" y="354" width="240" height="80" rx="6"/>   <!-- B code + tests -->
+    <rect x="597" y="515" width="240" height="110" rx="6"/>  <!-- C local gates -->
+    <rect x="942" y="691" width="240" height="110" rx="6"/>  <!-- D phone -->
+    <rect x="942" y="525" width="240" height="90" rx="6"/>   <!-- F sprint gate -->
+    <rect x="942" y="354" width="240" height="80" rx="6"/>   <!-- H report -->
+    <rect x="942" y="178" width="240" height="80" rx="6"/>   <!-- M my phone -->
+    <rect x="1287" y="706" width="240" height="80" rx="6" stroke-dasharray="6 4"/> <!-- T tablet round -->
+    <rect x="1287" y="872" width="240" height="100" rx="6"/> <!-- G CI -->
+  </g>
+  <rect x="252" y="170" width="6" height="96" fill="#0E7C86"/>
+
+  <g font-size="16" fill="#222" text-anchor="middle">
+    <text><tspan x="372" y="206">Requirements,</tspan><tspan x="372" y="228">acceptance criteria,</tspan><tspan x="372" y="250">standing rules</tspan></text>
+    <text><tspan x="717" y="389">Write the code</tspan><tspan x="717" y="411">and the tests</tspan></text>
+    <text><tspan x="717" y="552">format + static analysis</tspan><tspan x="717" y="576">unit + widget tests</tspan><tspan x="717" y="600">golden (pixel) tests</tspan></text>
+    <text><tspan x="1062" y="724">integration tests on</tspan><tspan x="1062" y="746">a real phone, real backend,</tspan><tspan x="1062" y="772">then the release build</tspan><tspan x="1062" y="794" fill="#666" font-size="14">installed and its version read back</tspan></text>
+    <text><tspan x="1062" y="560">Sprint gate:</tspan><tspan x="1062" y="582">missing proof fails</tspan><tspan x="1062" y="604">the sprint</tspan></text>
+    <text><tspan x="1062" y="389">Sprint report:</tspan><tspan x="1062" y="411">what ran, which states</tspan></text>
+    <text><tspan x="1062" y="213">Use it on my own phone,</tspan><tspan x="1062" y="235">report findings</tspan></text>
+    <text><tspan x="1407" y="741">Tablet + foldable round</tspan><tspan x="1407" y="763" fill="#666" font-size="14">emulators, every 10 sprints</tspan></text>
+    <text><tspan x="1407" y="907">Tests, job summary,</tspan><tspan x="1407" y="929">JUnit report, goldens,</tspan><tspan x="1407" y="951">Android build</tspan></text>
+  </g>
+
+  <!-- Decision -->
+  <polygon points="1330,160 1392,218 1330,276 1268,218" fill="#E6F4F5" stroke="#0E7C86" stroke-width="1.8"/>
+  <text x="1330" y="223" font-size="15" font-weight="700" fill="#0E7C86" text-anchor="middle">Accept?</text>
+  <rect x="1438" y="150" width="130" height="44" rx="22" fill="#0E7C86"/>
+  <text x="1503" y="178" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Next sprint</text>
+  <rect x="1438" y="236" width="130" height="44" rx="6" fill="#FFF" stroke="#B45309" stroke-width="1.5"/>
+  <text x="1503" y="263" font-size="15" fill="#B45309" text-anchor="middle">Change request</text>
+
+  <!-- Flow arrows -->
+  <g stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arr)">
+    <path d="M492,218 H717 V352"/>              <!-- A -> B -->
+    <path d="M717,434 V513"/>                   <!-- B -> C -->
+    <path d="M837,570 H880 V746 H940"/>         <!-- C -> D -->
+    <path d="M1062,691 V617"/>                  <!-- D -> F -->
+    <path d="M1062,525 V436"/>                  <!-- F -> H -->
+    <path d="M1062,354 V260"/>                  <!-- H -> M -->
+    <path d="M1182,218 H1266"/>                 <!-- M -> decision -->
+    <path d="M1182,570 H1250 V870"/>            <!-- F -> G -->
+  </g>
+  <g stroke="#0E7C86" stroke-width="1.6" fill="none" marker-end="url(#arrT)">
+    <path d="M1392,218 L1414,218 L1436,176"/>
+    <path d="M1392,218 L1414,218 L1436,254"/>
+  </g>
+  <g stroke="#B45309" stroke-width="1.4" fill="none" stroke-dasharray="6 4" marker-end="url(#arrG)">
+    <path d="M1503,280 V294 H300 V268"/>         <!-- change request -> new rule -->
+  </g>
+  <g stroke="#666" stroke-width="1.3" fill="none" stroke-dasharray="5 4">
+    <path d="M1182,746 H1285"/>                 <!-- phone round with the tablet round -->
+  </g>
+  <g font-size="13" fill="#555">
+    <text x="1260" y="864">push (pre-push hook)</text>
+    <text x="390" y="288">an escaped defect becomes a new rule and a gate</text>
+  </g>
+
+  <!-- Legend / footer -->
+  <g font-size="13" fill="#555">
+    <line x1="20" y1="1037" x2="56" y2="1037" stroke="#333" stroke-width="1.6"/>
+    <text x="64" y="1042">flow</text>
+    <line x1="110" y1="1037" x2="146" y2="1037" stroke="#B45309" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="154" y="1042">feedback</text>
+    <rect x="232" y="1027" width="34" height="20" rx="3" fill="#FFF" stroke="#333" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="274" y="1042">not every sprint</text>
+  </g>
+  <text x="1580" y="1042" font-size="14" fill="#555" text-anchor="end">Attila Lőrincz · I set the rules and the gates and review the work. The AI engineer writes the code and the tests.</text>
+</svg>

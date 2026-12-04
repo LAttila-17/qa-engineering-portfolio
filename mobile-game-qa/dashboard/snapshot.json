@@ -1,0 +1,118 @@
+{
+  "generated": "2026-12-04 10:09",
+  "note": "Counts from a private repository. No code, test names or player data.",
+  "unit": {
+    "measured": "2026-12-03",
+    "tests": 5487.0,
+    "passed": 5487.0,
+    "failed": 0.0,
+    "skipped": 0.0,
+    "seconds": 437.0,
+    "layers": [
+      {
+        "layer": "Rules engine and player domain (pure Dart)",
+        "tests": 2379,
+        "passed": 2379,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 59
+      },
+      {
+        "layer": "Android app: screens and flows (widget tests)",
+        "tests": 2525,
+        "passed": 2525,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 345
+      },
+      {
+        "layer": "Design system components",
+        "tests": 437,
+        "passed": 437,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 25
+      },
+      {
+        "layer": "Backend contract (server functions)",
+        "tests": 103,
+        "passed": 103,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 4
+      },
+      {
+        "layer": "Audio",
+        "tests": 43,
+        "passed": 43,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 4
+      }
+    ]
+  },
+  "goldens": 44,
+  "phone": {
+    "suiteTests": 27,
+    "runs": [
+      {
+        "date": "2026-12-03 15:06",
+        "device": "Samsung Galaxy A52s 5G (Android 14)",
+        "passed": 27,
+        "failed": 0,
+        "minutes": 51.2
+      },
+      {
+        "date": "2026-12-02 16:54",
+        "device": "Samsung Galaxy A52s 5G (Android 14)",
+        "passed": 27,
+        "failed": 0,
+        "minutes": 36.0
+      }
+    ]
+  },
+  "tablet": {
+    "date": "2026-12-03",
+    "complete": true,
+    "passes": [
+      {
+        "name": "tab10-upright",
+        "passed": true,
+        "screens": 23
+      },
+      {
+        "name": "tab10-turned",
+        "passed": true,
+        "screens": 23
+      },
+      {
+        "name": "tab10-turned-large",
+        "passed": true,
+        "screens": 24
+      },
+      {
+        "name": "tab7-upright",
+        "passed": true,
+        "screens": 24
+      },
+      {
+        "name": "tab7-turned",
+        "passed": true,
+        "screens": 24
+      },
+      {
+        "name": "fold-unfolded",
+        "passed": true,
+        "screens": 24
+      },
+      {
+        "name": "fold-folded",
+        "passed": true,
+        "screens": 23
+      }
+    ]
+  },
+  "gate": {
+    "checks": 27
+  }
+}

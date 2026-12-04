@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile game quality pipeline: results</title>
+<style>
+  :root {
+    --ink: #222; --ink-2: #555; --ink-3: #777; --line: #D5D9DD; --panel: #F6F7F8;
+    --accent: #0E7C86; --ok: #1F7A3A; --bad: #B42318; --bg: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #E8EAED; --ink-2: #B8BDC3; --ink-3: #9AA0A6; --line: #3A3F45; --panel: #1E2226;
+            --accent: #3DB6C0; --ok: #5CC27A; --bad: #F2867C; --bg: #15181B; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+  .eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: 30px; margin: 4px 0 4px; }
+  h2 { font-size: 18px; margin: 36px 0 10px; }
+  .sub { color: var(--ink-2); margin: 0 0 24px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .tile { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tile .note { color: var(--ink-3); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--ink-2); font-size: 13px; font-weight: 600; background: var(--panel); }
+  td.num, th.num { text-align: right; }
+  .bar { height: 10px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .barcell { width: 34%; }
+  .status { font-weight: 600; white-space: nowrap; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--bad); }
+  figure { margin: 0; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  figcaption, .foot { color: var(--ink-3); font-size: 13px; margin-top: 6px; }
+  a { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+  #error { display: none; color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">QA engineering · Flutter / Android</div>
+  <h1>Mobile game quality pipeline</h1>
+  <p class="sub">Test results of a mobile dice game in development. The code is private. These are its numbers, exported by the project's own script. I set the rules and the gates and review the work. An AI engineer (Claude Code) writes the code and the tests.</p>
+  <p id="error">The results file could not be loaded.</p>
+
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <h2>Unit and widget tests, per layer</h2>
+  <table id="layers">
+    <thead><tr><th>Layer</th><th class="barcell" aria-hidden="true"></th><th class="num">Tests</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num">Time</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="foot" id="unitFoot"></p>
+
+  <h2>Integration suite on a real phone</h2>
+  <table id="runs">
+    <thead><tr><th>Date</th><th>Device</th><th>Result</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Time</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="foot">The suite drives the real app against the real backend: sign-in, sync between two installs, a full game, the daily challenge, restoring history, an update in the middle of a session. CI has no phone, so every passed run is recorded in the repository.</p>
+
+  <h2>Tablet and foldable round</h2>
+  <table id="tablet">
+    <thead><tr><th>Pass</th><th>Result</th><th class="num">Screens</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="foot" id="tabletFoot"></p>
+
+  <h2>The pipeline</h2>
+  <figure>
+    <img src="mobile-game-quality-pipeline.png" alt="Swimlane diagram: I define the rules, the AI engineer builds, local gates and a real phone verify, a sprint gate blocks the close without proof, GitHub Actions runs on every push, and an escaped defect becomes a new rule.">
+    <figcaption>Every escaped defect becomes a rule, and a gate that checks it.</figcaption>
+  </figure>
+
+  <div class="links">
+    <a href="https://github.com/LAttila-17/qa-engineering-portfolio/tree/main/mobile-game-qa">The case study on GitHub</a>
+    <a href="../">Playwright test report</a>
+    <a href="https://github.com/LAttila-17/qa-engineering-portfolio">Portfolio home</a>
+  </div>
+  <p class="foot" id="generated"></p>
+</main>
+<script>
+const fmt = n => Number(n).toLocaleString('en-US');
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const status = ok => el('span', { class: 'status ' + (ok ? 'ok' : 'bad') }, ok ? '✓ passed' : '✗ failed');
+const tile = (label, value, note) => {
+  const t = el('div', { class: 'tile' });
+  t.append(el('div', { class: 'label' }, label), el('div', { class: 'value' }, value));
+  if (note) t.append(el('div', { class: 'note' }, note));
+  return t;
+};
+
+fetch('snapshot.json', { cache: 'no-store' }).then(r => r.json()).then(s => {
+  const u = s.unit, runs = s.phone.runs || [], last = runs[0];
+  const tiles = document.getElementById('tiles');
+  tiles.append(
+    tile('Unit + widget tests', fmt(u.passed), `${u.failed} failed · ${u.skipped} skipped · ${u.measured}`),
+    tile('Real phone suite', last ? `${last.passed}/${last.passed + last.failed}` : 'none', last ? `${last.date} · ${last.minutes} min` : ''),
+    tile('Golden (pixel) baselines', fmt(s.goldens), 'design system components'),
+    tile('Tablet + foldable round', s.tablet ? `${s.tablet.passes.filter(p => p.passed).length}/${s.tablet.passes.length}` : 'none', s.tablet ? `${s.tablet.date} · emulators` : ''),
+    tile('Sprint gate checks', fmt(s.gate.checks), 'a missing proof fails the sprint'),
+  );
+
+  const max = Math.max(...u.layers.map(l => l.tests));
+  const lb = document.querySelector('#layers tbody');
+  for (const l of u.layers) {
+    const tr = el('tr', { title: `${l.layer}: ${fmt(l.passed)} passed, ${l.failed} failed, ${l.skipped} skipped in ${l.seconds} s` });
+    const bar = el('div', { class: 'bar' }); bar.style.width = (100 * l.tests / max).toFixed(1) + '%';
+    const bc = el('td', { class: 'barcell', 'aria-hidden': 'true' }); bc.append(bar);
+    tr.append(el('td', {}, l.layer), bc, el('td', { class: 'num' }, fmt(l.tests)),
+      el('td', { class: 'num' }, l.failed), el('td', { class: 'num' }, l.skipped), el('td', { class: 'num' }, l.seconds + ' s'));
+    lb.append(tr);
+  }
+  document.getElementById('unitFoot').textContent =
+    `Total: ${fmt(u.tests)} tests in ${Math.round(u.seconds / 60)} min, run on ${u.measured}. CI runs the same tests on every push.`;
+
+  const rb = document.querySelector('#runs tbody');
+  for (const r of runs) {
+    const tr = el('tr'); const st = el('td'); st.append(status(r.failed === 0));
+    tr.append(el('td', {}, r.date), el('td', {}, r.device), st, el('td', { class: 'num' }, r.passed),
+      el('td', { class: 'num' }, r.failed), el('td', { class: 'num' }, r.minutes + ' min'));
+    rb.append(tr);
+  }
+
+  if (s.tablet) {
+    const tb = document.querySelector('#tablet tbody');
+    const names = { 'tab10': '10" tablet', 'tab7': '7" tablet', 'fold': 'Foldable' };
+    for (const p of s.tablet.passes) {
+      const [dev, ...rest] = p.name.split('-');
+      const tr = el('tr'); const st = el('td'); st.append(status(p.passed));
+      tr.append(el('td', {}, `${names[dev] || dev}, ${rest.join(', ').replace('large', 'large font')}`), st, el('td', { class: 'num' }, p.screens));
+      tb.append(tr);
+    }
+    document.getElementById('tabletFoot').textContent = `${s.tablet.date}, Android emulators, every 10 sprints. Each pass walks every screen of the app and puts them on one contact sheet.`;
+  }
+  document.getElementById('generated').textContent = `Snapshot: ${s.generated}. ${s.note}`;
+}).catch(() => { document.getElementById('error').style.display = 'block'; });
+</script>
+</body>
+</html>
