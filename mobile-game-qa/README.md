@@ -16,7 +16,7 @@ An AI agent writes code fast, and its reports always sound confident. So how do 
 
 <!-- snapshot:start -->
 
-![unit and widget tests](https://img.shields.io/badge/unit%20%2B%20widget%20tests-5,487%20passed-brightgreen)
+![unit and widget tests](https://img.shields.io/badge/unit%20%2B%20widget%20tests-5%2C487%20passed-brightgreen)
 ![real phone suite](https://img.shields.io/badge/real%20phone%20suite-27%2F27%20passed-brightgreen)
 ![golden tests](https://img.shields.io/badge/golden%20baselines-44-blue)
 
@@ -39,7 +39,7 @@ Integration suite on a real phone (the latest runs):
 
 Tablet and foldable round (2026-12-03, emulators): 7 of 7 passes green, 165 screens checked.
 
-Snapshot written 2026-12-04 10:09 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
+Snapshot written 2026-12-04 10:14 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
 
 <!-- snapshot:end -->
 
