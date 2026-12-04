@@ -39,7 +39,7 @@ Integration suite on a real phone (the latest runs):
 
 Tablet and foldable round (2026-12-03, emulators): 7 of 7 passes green, 165 screens checked.
 
-Snapshot written 2026-12-04 10:14 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
+Snapshot written 2026-12-04 13:35 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
 
 <!-- snapshot:end -->
 
