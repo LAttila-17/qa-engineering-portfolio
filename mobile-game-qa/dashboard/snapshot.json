@@ -1,21 +1,21 @@
 {
-  "generated": "2026-12-04 18:51",
+  "generated": "2026-12-05 22:27",
   "note": "Counts from a private repository. No code, test names or player data.",
   "unit": {
-    "measured": "2026-12-03",
-    "tests": 5487.0,
-    "passed": 5487.0,
+    "measured": "2026-12-04",
+    "tests": 5488.0,
+    "passed": 5488.0,
     "failed": 0.0,
     "skipped": 0.0,
-    "seconds": 437.0,
+    "seconds": 333.0,
     "layers": [
       {
         "layer": "Rules engine and player domain (pure Dart)",
-        "tests": 2379,
-        "passed": 2379,
+        "tests": 2380,
+        "passed": 2380,
         "failed": 0,
         "skipped": 0,
-        "seconds": 59
+        "seconds": 38
       },
       {
         "layer": "Android app: screens and flows (widget tests)",
@@ -23,7 +23,7 @@
         "passed": 2525,
         "failed": 0,
         "skipped": 0,
-        "seconds": 345
+        "seconds": 266
       },
       {
         "layer": "Design system components",
@@ -31,7 +31,7 @@
         "passed": 437,
         "failed": 0,
         "skipped": 0,
-        "seconds": 25
+        "seconds": 21
       },
       {
         "layer": "Backend contract (server functions)",
@@ -53,8 +53,15 @@
   },
   "goldens": 44,
   "phone": {
-    "suiteTests": 27,
+    "suiteTests": 30,
     "runs": [
+      {
+        "date": "2026-12-04 21:39",
+        "device": "Samsung Galaxy A52s 5G (Android 14)",
+        "passed": 30,
+        "failed": 0,
+        "minutes": 38.0
+      },
       {
         "date": "2026-12-03 15:06",
         "device": "Samsung Galaxy A52s 5G (Android 14)",
