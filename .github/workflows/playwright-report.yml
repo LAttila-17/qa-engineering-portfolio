@@ -4,10 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
-    paths:
-      - 'mobile-game-qa/**'
-      - 'docs/images/mobile-game-quality-pipeline.png'
-      - '.github/workflows/playwright-report.yml'
   schedule:
     - cron: '0 3 * * *'
 
@@ -15,6 +11,11 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+# One Pages deployment at a time; a newer run waits instead of failing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   test-and-publish:
@@ -37,7 +38,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install Playwright dependencies
         run: npm ci
@@ -53,10 +54,6 @@ jobs:
 
       - name: Run tests
         run: npx playwright test --reporter=html
-        working-directory: automation/playwright
-
-      - name: Check report
-        run: ls -la playwright-report
         working-directory: automation/playwright
 
       - name: Add the mobile game results page

@@ -1,6 +1,6 @@
 # Alpha / UAT Test Process
 
-I started building this process in 2019, when I became the Alpha Test Lead for an enterprise telematics product line, and refined it over the following years. In February 2021 it became a formal company procedure. It covered software releases and hardware releases (GPS/fleet devices), and the company used it for several years.
+I started building this process in 2019, when I became the Alpha Test Lead for an enterprise telematics product line, and refined it over the following years. In February 2021 it became a formal company procedure. It covered software releases and hardware releases (GPS/fleet devices), and the company used it for several years. Between 2021 and 2024 I planned and ran about 40 UAT rounds with it: software releases, firmware, new devices and third-party hardware.
 
 This is a generalized version. Company-specific roles, tools and document references are left out.
 
@@ -53,6 +53,3 @@ How do we know a release is really ready for our customers? The process gives a 
 - Acceptance criteria written as checkable statements from the start, so the final evaluation is quicker.
 - A small set of automated smoke checks (for example Playwright) that run before the UAT team starts, so their time goes to real usage and not to broken builds.
 
----
-
-Overview version of the same process, for slides or social media: [uat-process-overview.png](../images/uat-process-overview.png)

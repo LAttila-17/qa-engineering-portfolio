@@ -48,7 +48,7 @@
   </g>
   <g font-size="17" font-weight="700" fill="#333" text-anchor="middle">
     <text x="110" y="214">Me</text>
-    <text x="110" y="236" font-size="13" font-weight="400" fill="#666">(QA lead, product owner)</text>
+    <text x="110" y="236" font-size="13" font-weight="400" fill="#666">(product owner, tester)</text>
     <text x="110" y="390">AI engineer</text>
     <text x="110" y="412" font-size="13" font-weight="400" fill="#666">(Claude Code)</text>
     <text x="110" y="566">Local gates</text>

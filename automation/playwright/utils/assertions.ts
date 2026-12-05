@@ -41,7 +41,7 @@ export async function expectOrderSummaryData(page: Page) {
 
 // Verify we're on the finish page
 export async function expectFinishPageLoaded(page: Page) {
-     await expect(page).toHaveURL(/checkout-complete/);
-     await expect(page.locator('[data-test="title"]')).toHaveText('Checkout: Complete!');
-     await expect(page.locator('[data-test="complete-header"]')).toHaveText('Thank you for your order!');
+  await expect(page).toHaveURL(/checkout-complete/);
+  await expect(page.locator('[data-test="title"]')).toHaveText('Checkout: Complete!');
+  await expect(page.locator('[data-test="complete-header"]')).toHaveText('Thank you for your order!');
 }

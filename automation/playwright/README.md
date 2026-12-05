@@ -1,184 +1,74 @@
-# QA Playwright Portfolio
+# Playwright demo: UI, API and API to UI tests
 
-## 🔎 Live Test Execution Dashboard
+A public practice project in Playwright and TypeScript. It tests a public demo shop ([saucedemo.com](https://www.saucedemo.com/)) and a small Express mock API that starts next to the tests. My test suites from work are private; the [main page](../../README.md#what-i-do-at-work) says what they cover.
 
-**Check the latest automated test results here:**
+Live report: [lattila-17.github.io/qa-engineering-portfolio](https://lattila-17.github.io/qa-engineering-portfolio/), rebuilt by GitHub Actions on every push to `main`.
 
-🔗 [![Playwright Test Report](https://img.shields.io/badge/Playwright%20Test%20Report-View%20Results-blue)](https://LAttila-17.github.io/qa-engineering-portfolio/)
+[![Playwright Tests](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright.yml)
+[![Publish Playwright Report](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright-report.yml/badge.svg)](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright-report.yml)
 
-*This live dashboard is automatically updated daily via GitHub Actions and published using GitHub Pages.*
+## What is tested
 
----
+14 tests in three groups.
 
-## 🧪 CI/CD pipelines
+UI tests on the demo shop:
+- Login: valid user, wrong username, wrong password, missing username, missing password
+- Inventory: the six products with their names and prices
+- Cart: add two items, check the badge, remove them one by one
+- Checkout: the three required fields one by one, then the order summary and the finished order
+- Menu: the About page and logout
 
-### Test Execution (on push)
+API tests on the mock API:
+- Login: a valid user gets a token; random wrong credentials get 401 and an error message
+- Posts: create, read, update and delete with a bearer token, then check that the post is gone
 
-🔗 [![Playwright Tests](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright.yml)
+One end-to-end test checks every API step in the browser:
 
-*Runs automated Playwright tests on every push and pull request*
+*API create → UI check → API update → UI check → API delete → UI check*
 
+The test sets up its data through the API, which is faster and more stable than clicking through the UI, and uses the browser only for what a user would see. The report keeps a screenshot of the page after the update.
 
-### Scheduled Report Publishing (daily)
+![The posts page after the API update](../../docs/images/playwright_e2e_post.png)
 
-🔗 [![Publish Report](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright-report.yml/badge.svg)](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright-report.yml)
+## Structure
 
-*Runs nightly and publishes the latest test report to GitHub Pages*
+| Folder | What is in it |
+|---|---|
+| `pages/` | Page objects for the demo shop and its header |
+| `clients/` | API client functions (login, posts) |
+| `utils/` | API context and shared assertions |
+| `test-data/` | Users and the expected error messages |
+| `tests/UI`, `tests/API`, `tests/E2E` | The specs |
 
----
+The API tests use random titles, contents and wrong credentials (faker), so a test does not depend on fixed values.
 
-## Test Results & Reporting
+## CI
 
-- Playwright HTML reports generated after each run
-- Detailed test results including steps, errors, and traces
+- **Playwright Tests** runs every spec on every push and pull request (Chromium) and keeps the HTML report as an artifact for 30 days.
+- **Publish Playwright Report** runs the specs on every push to `main`, or by hand from the [Actions tab](https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright-report.yml), and publishes the report to GitHub Pages together with the mobile game results page.
 
-### Live Report (Recommended)
+On CI a failed test is retried twice, and a trace is recorded on the first retry.
 
-View the latest report online:
+## Known limitations
 
-🔗 https://LAttila-17.github.io/qa-engineering-portfolio/
+- The tests run with one worker. The API and end-to-end tests share the mock API's in-memory data, and the end-to-end test resets it. In a parallel trial (4 workers, every API and end-to-end test six times) 2 of the 6 end-to-end runs failed: another test's reset cleared the login tokens, the page could no longer load the posts, and it kept showing the deleted one.
+- The UI tests depend on a public demo site. If the site changes or is down, they fail for reasons outside this code.
+- API responses are checked by status code and key fields, not against a schema.
 
-- **Automatically updated daily**
-- Publicly accessible
-- **No download** required
+## Run locally
 
-### View in CI (GitHub Actions)
-
-- Go to the **Actions** tab in this repository
-- Open the latest workflow run
-- Download the **playwright-report** artifact
-
----
-
-## Overview
-
-This project is a QA Automation portfolio built with Playwright and TypeScript, showcasing:
-
-- End-to-end testing of real-world scenarios
-- API testing and backend validation
-- UI automation with realistic user flows
-- CI/CD integration with automated pipelines
-- Public test reporting via GitHub Pages
-
----
-
-## Tech Stack
-
-![Playwright](https://img.shields.io/badge/Tested%20with-Playwright-blue) ![Node.js](https://img.shields.io/badge/Node.js-24-green)
-
-
-- **Playwright**
-- **TypeScript**
-- **Node.js / npm**
-- GitHub Actions (**CI/CD**)
-- HTML **test reporting**
-- **Mock API** (Express.js)
-
----
-
-## Test Coverage
-
-This portfolio includes **UI, API, and full E2E scenarios**:
-
-### UI Testing ###
-
-- Login functionality (valid / invalid cases)
-- Product inventory validation
-- Add to cart and cart state persistence
-- Checkout process (form validation and completion)
-- Error handling and validation messages 
-
-### API Testing ###
-- Authentication (login, token handling)
-- CRUD operations on posts
-- Response validation (status codes, payload structure)
-- Negative scenarios (invalid token, missing data)
-
-### End-to-End (API → UI) ###
-- Create data via API → verify in UI
-- Update data via API → verify UI sync
-- Delete data via API → verify removal in UI
-- Full flow validation across system layers
-
----
-
-## Test Architecture
-
-- **Page Object Model** (POM) design pattern
-- **API client** layer (auth, posts)
-- **Separation** of test logic, API calls, UI interactions
-- **Reusable** utilities (API context, data generation)
-- **Scalable** structure
-
----
-
-## E2E Strategy (Key Highlight)
-
-Core strengths of this portfolio:
-- Combines **API + UI testing in a single flow**
-- Uses API for **fast and reliable test data setup**
-- Uses UI for **real user validation**
-- Avoids flaky UI-only setups
-- Demonstrates **real-world QA approach**
-
-Example flow:
-
-*API → Create → UI Verify → API Update → UI Verify → API Delete → UI Verify*
-
-
-## CI/CD Highlights
-
-- **Separate workflows** for test execution and report publishing
-  - **Automated** test execution **on every push**
-  - **Scheduled** nightly test runs
-- **Continuous validation** of test stability
-- **Parallel execution** enabled
-- HTML **report generation**
-- Public **report hosting** via GitHub Pages
-- Test **artifacts** available after pipeline runs
-
----
-
-## Run Tests Manually
-
-You can trigger a test run manually:
-
-🔗 https://github.com/LAttila-17/qa-engineering-portfolio/actions/workflows/playwright-report.yml
-
-Steps:
-1. Click **Run workflow**
-2. Start execution
-3. View results in GitHub Actions or in the live dashboard
-
----
-
-## Run Locally (Optional)
+Node.js 20 or later.
 
 ```bash
-npm install
-npx playwright install
+cd mock-api
+npm ci
+cd ../automation/playwright
+npm ci
+npx playwright install chromium
 npx playwright test
-```
-
-To view the HTML report:
-
-```bash
 npx playwright show-report
 ```
 
----
+Playwright starts the mock API on port 3001 before the tests.
 
-## Report Preview
-
-![Playwright Report](./../../docs/images/Playwright-report.jpg)
-
----
-
-
-## Future Improvements
-
-- Advanced API validation (schema validation)
-- Test data isolation strategies for parallel runs
-- Contract testing (API layer)
-- More complex E2E scenarios
-- Performance / load testing integration
+![Playwright HTML report](../../docs/images/Playwright-report.jpg)

@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { createApiContext } from '../../utils/apiContext';
+import { createApiContext, MOCK_API_URL } from '../../utils/apiContext';
 import { login } from '../../clients/authClient';
 import { createPost, deletePost, updatePost } from '../../clients/postsClient';
+import { apiUser } from '../../test-data/apiUsers';
 import { faker } from '@faker-js/faker';
 
-//API -> UI E2E Test
 test.describe('API to UI E2E Tests', () => {
 
-  test('Full flow: API Create -> UI Check -> API Update -> UI Check -> API Delete -> UI Check', async ({ page, request }) => {
+  test('Full flow: API Create -> UI Check -> API Update -> UI Check -> API Delete -> UI Check', async ({ page, request }, testInfo) => {
     const apiContext = await createApiContext();
 
     let token: string;
@@ -17,13 +17,13 @@ test.describe('API to UI E2E Tests', () => {
 
     // RESET STATE
     await test.step('Reset backend', async () => {
-      await request.post('http://localhost:3001/reset');
+      await request.post(`${MOCK_API_URL}/reset`);
     });
 
     // 1. API Login
     await test.step('API Login', async () => {
-       token = await login(apiContext, 'testlll', '123');
-       //expect(token).toBeTruthy();
+      token = await login(apiContext, apiUser.username, apiUser.password);
+      expect(token).toBeTruthy();
     });
 
     // 2. Create a post via API with random title and content
@@ -43,7 +43,7 @@ test.describe('API to UI E2E Tests', () => {
         localStorage.setItem('testPostId', postId.toString());
       }, { token, postId });
 
-      await page.goto('http://localhost:3001');
+      await page.goto(MOCK_API_URL);
     });
 
     // 4. Verify the new post appears in the UI
@@ -60,14 +60,17 @@ test.describe('API to UI E2E Tests', () => {
       expect(updatedPost).toMatchObject({ id: postId, title: updatedTitle });
     });
 
-    // 6. Verify the updated post appears in the UI and wait 5 sec for the update to reflect
+    // 6. Verify the update in the UI (the page polls the API every second)
     await test.step('Verify Updated Post in UI', async () => {
       await expect(page.locator(`[data-id="${postId}"]`)).toContainText(updatedTitle, { timeout: 5000 });
     });
 
-    // 7. Screenshot at the end of the flow
+    // 7. Keep a screenshot of this state in the report
     await test.step('Take Screenshot', async () => {
-      await page.screenshot({ path: `../../docs/images/playwright_e2e_post.png`, fullPage: true });
+      await testInfo.attach('posts dashboard after the update', {
+        body: await page.screenshot({ fullPage: true }),
+        contentType: 'image/png',
+      });
     });
 
     // 8. Delete post via API

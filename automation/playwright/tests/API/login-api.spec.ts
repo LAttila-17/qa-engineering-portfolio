@@ -1,13 +1,14 @@
-import { test, expect, request } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { createApiContext } from '../../utils/apiContext';
 import { login } from '../../clients/authClient';
+import { apiUser } from '../../test-data/apiUsers';
 import { faker } from '@faker-js/faker';
 
 test.describe('Login API Tests', () => {
 
     test('Successful login', async () => {
         const apiContext = await createApiContext();
-        const token = await login(apiContext, 'testlll', '123');
+        const token = await login(apiContext, apiUser.username, apiUser.password);
         expect(token).toBeTruthy();
     });
 
@@ -28,7 +29,7 @@ test.describe('Login API Tests', () => {
         // Assert that the response status is 401 Unauthorized
         expect(response.status()).toBe(401);
 
-        // We also want to check the response body for the error message - this is optional
+        // The body explains the error
         const body = await response.json();
         expect(body.error).toBe('Invalid credentials');
     });

@@ -2,7 +2,6 @@ import { Page } from '@playwright/test';
 
 export class LoginPage {
 
-  // Login method that takes username and password as parameters and performs the login action on the page
   constructor(private page: Page) {}
 
   // Navigate to the login page
@@ -10,7 +9,7 @@ export class LoginPage {
     await this.page.goto('/');
   }
 
-  // Login
+  // Fill in the username and password, then click the login button
   async login(username: string, password: string) {
     await this.page.fill('#user-name', username);
     await this.page.fill('#password', password);
@@ -18,7 +17,7 @@ export class LoginPage {
   }
 
   // Get the error message element on the page
-  async getErrorMessage() {
+  getErrorMessage() {
     return this.page.locator('[data-test="error"]');
   }
 }

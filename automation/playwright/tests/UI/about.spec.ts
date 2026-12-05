@@ -1,15 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { LoginPage } from '../../pages/loginPage';
 import { users } from '../../test-data/loginData';
 import { expectInventoryPageLoaded, expectAboutPageLoaded } from '../../utils/assertions';
 import { Header } from '../../pages/components/header';
 
-//About Tests
 test.describe('About Tests', () => {
-    let loginPage: LoginPage;
-    let header: Header;
+  let loginPage: LoginPage;
+  let header: Header;
 
-test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     loginPage = new LoginPage(page);
     header = new Header(page);
     await loginPage.navigate();

@@ -12,8 +12,7 @@ const PORT = 3001;
 
 // In-memory DB
 const users = [
-  { id: 1, name: 'Test User', username: 'testlll', email: 'testlll@example.com', password: '123'}
-
+  { id: 1, name: 'Test User', username: 'testlll', email: 'testlll@example.com', password: '123' }
 ];
 
 let posts = [
@@ -21,7 +20,6 @@ let posts = [
 ];
 
 let tokens = new Map();
-//let postIdCounter = 2;
 
 // --- LOGIN ---
 app.post('/login', (req, res) => {
@@ -62,14 +60,15 @@ const authenticate = (req, res, next) => {
   next();
 };
 
-// --- HEALTH CHECK ---
-app.get('/', (req, res) => {
+// --- HEALTH CHECK (the page itself is served at /) ---
+app.get('/health', (req, res) => {
   res.status(200).send('OK');
 });
 
 // --- USERS ---
 app.get('/users', authenticate, (req, res) => {
-  res.json(users);
+  // Never send passwords back
+  res.json(users.map(({ password, ...user }) => user));
 });
 
 // --- POSTS ---
@@ -84,13 +83,13 @@ app.post('/posts', authenticate, (req, res) => {
     return res.status(400).json({ error: 'Title and content are required' });
   }
 
-    const newPost = {
-      id: uuidv4(),
-      userId: 1,
-      title,
-      content,
-      createdAt: new Date()
-    };
+  const newPost = {
+    id: uuidv4(),
+    userId: 1,
+    title,
+    content,
+    createdAt: new Date()
+  };
 
   posts.push(newPost);
 
@@ -127,20 +126,16 @@ app.delete('/posts/:id', authenticate, (req, res) => {
   res.status(204).send();
 });
 
+// --- RESET (test helper: seed data back, all tokens cleared) ---
 app.post('/reset', (req, res) => {
   posts = [
-    { id: 1, userId: 1, title: 'First Post', content: 'Hello World', createdAt: new Date() }
+    { id: '1', userId: 1, title: 'First Post', content: 'Hello World', createdAt: new Date() }
   ];
 
   tokens.clear();
 
   res.status(200).json({ message: 'Reset done' });
 });
-/*
-app.listen(PORT, () => {
-  console.log(`Mock API running on http://localhost:${PORT}`);
-});*/
-
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`✅ API running: http://localhost:${PORT}`);
 });

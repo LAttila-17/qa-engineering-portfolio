@@ -77,6 +77,13 @@ Some examples. Each one became a check that fails the build, because a rule that
 | Several database tables still had the default permissions, so the app could write rows it should not. | A test fails the build when a new table does not state its permissions. |
 | Reward images were loaded at full size, and the phone closed the app with no error. | A test reads every shipped image and fails over a memory budget. |
 
+## Two smaller exercises in the same project
+
+Practice exercises, not part of the release pipeline. I picked the tasks and judged the results. The agent wrote the code.
+
+- An LLM evaluation: a local model (Ollama) scores dice rolls, and promptfoo grades its answers against the game's own scoring code on 176 fixed cases. Two prompts gave 36% and 55% correct answers, and repeat runs at temperature 0 still differed, so I treat one run as a sample, not a measurement. A second round tested a rules helper with retrieval (RAG) on 17 questions. A small judge model accepted three clearly wrong answers, so judge scores are checked by hand.
+- A k6 load test against a public demo service: smoke and ramp-up scenarios with thresholds on error rate, p95 latency and checks.
+
 ## Tech stack
 
 - **Flutter / Dart** (unit, widget, golden and integration tests)

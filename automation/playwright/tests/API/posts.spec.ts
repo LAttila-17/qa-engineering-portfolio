@@ -1,9 +1,9 @@
-import { test, expect, request } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { createApiContext } from '../../utils/apiContext';
 import { login } from '../../clients/authClient';
 import { createPost, getPosts, updatePost, deletePost } from '../../clients/postsClient';
+import { apiUser } from '../../test-data/apiUsers';
 import { faker } from '@faker-js/faker';
-
 
 test.describe('Posts API', () => {
 
@@ -11,7 +11,7 @@ test.describe('Posts API', () => {
     const apiContext = await createApiContext();
 
     // 1. Login
-    const token = await login(apiContext, 'testlll', '123');
+    const token = await login(apiContext, apiUser.username, apiUser.password);
 
     // 2. Create - with random title and content
     const title = faker.lorem.words(3);
@@ -25,7 +25,7 @@ test.describe('Posts API', () => {
     // 3. Get
     const { data: posts, status: getStatus } = await getPosts(apiContext, token);
     expect(getStatus).toBe(200);
-    expect(posts.some((p: any) => p.id === post.id)).toBeTruthy();
+    expect(posts.some(p => p.id === post.id)).toBeTruthy();
 
     // 4. Update - with another random title
     const updatedTitle = faker.lorem.words(2);

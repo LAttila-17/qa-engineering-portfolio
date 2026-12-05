@@ -1,5 +1,6 @@
 # Playwright
 node_modules/
+test-results/
 
 automation/playwright/test-results/
 automation/playwright/playwright-report/
