@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-07 08:33",
+  "generated": "2026-12-08 17:10",
   "note": "Counts from a private repository. No code, test names or player data.",
   "unit": {
-    "measured": "2026-12-07",
-    "tests": 5492.0,
-    "passed": 5492.0,
+    "measured": "2026-12-08",
+    "tests": 5495.0,
+    "passed": 5495.0,
     "failed": 0.0,
     "skipped": 0.0,
-    "seconds": 390.0,
+    "seconds": 432.0,
     "layers": [
       {
         "layer": "Rules engine and player domain (pure Dart)",
@@ -15,23 +15,23 @@
         "passed": 2380,
         "failed": 0,
         "skipped": 0,
-        "seconds": 44
+        "seconds": 40
       },
       {
         "layer": "Android app: screens and flows (widget tests)",
-        "tests": 2529,
-        "passed": 2529,
+        "tests": 2531,
+        "passed": 2531,
         "failed": 0,
         "skipped": 0,
-        "seconds": 308
+        "seconds": 359
       },
       {
         "layer": "Design system components",
-        "tests": 437,
-        "passed": 437,
+        "tests": 438,
+        "passed": 438,
         "failed": 0,
         "skipped": 0,
-        "seconds": 31
+        "seconds": 28
       },
       {
         "layer": "Backend contract (server functions)",
@@ -39,7 +39,7 @@
         "passed": 103,
         "failed": 0,
         "skipped": 0,
-        "seconds": 4
+        "seconds": 3
       },
       {
         "layer": "Audio",
@@ -47,7 +47,7 @@
         "passed": 43,
         "failed": 0,
         "skipped": 0,
-        "seconds": 3
+        "seconds": 2
       }
     ]
   },
@@ -55,6 +55,20 @@
   "phone": {
     "suiteTests": 32,
     "runs": [
+      {
+        "date": "2026-12-08 16:38",
+        "device": "Samsung Galaxy A52s 5G (Android 14)",
+        "passed": 32,
+        "failed": 0,
+        "minutes": 56.2
+      },
+      {
+        "date": "2026-12-08 15:07",
+        "device": "Samsung Galaxy A52s 5G (Android 14)",
+        "passed": 32,
+        "failed": 0,
+        "minutes": 56.8
+      },
       {
         "date": "2026-12-07 08:23",
         "device": "Samsung Galaxy A52s 5G (Android 14)",
