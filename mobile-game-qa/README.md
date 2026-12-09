@@ -40,9 +40,9 @@ Integration suite on a real phone (the latest runs):
 | 2026-12-07 03:37 | Samsung Galaxy A52s 5G (Android 14) | 32 passed, 0 failed | 47.1 min |
 | 2026-12-06 00:33 | Samsung Galaxy A52s 5G (Android 14) | 32 passed, 0 failed | 48.6 min |
 
-Tablet and foldable round (2026-12-03, emulators): 7 of 7 passes green, 165 screens checked.
+Tablet and foldable round (2026-12-09, emulators): 7 of 7 passes green, 164 screens checked.
 
-Snapshot written 2026-12-08 17:10 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
+Snapshot written 2026-12-09 18:55 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
 
 <!-- snapshot:end -->
 

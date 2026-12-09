@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08 17:10",
+  "generated": "2026-12-09 18:55",
   "note": "Counts from a private repository. No code, test names or player data.",
   "unit": {
     "measured": "2026-12-08",
@@ -114,7 +114,7 @@
     ]
   },
   "tablet": {
-    "date": "2026-12-03",
+    "date": "2026-12-09",
     "complete": true,
     "passes": [
       {
@@ -135,7 +135,7 @@
       {
         "name": "tab7-upright",
         "passed": true,
-        "screens": 24
+        "screens": 23
       },
       {
         "name": "tab7-turned",
