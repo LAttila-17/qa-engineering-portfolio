@@ -16,33 +16,33 @@ An AI agent writes code fast, and its reports always sound confident. So how do 
 
 <!-- snapshot:start -->
 
-![unit and widget tests](https://img.shields.io/badge/unit%20%2B%20widget%20tests-5%2C627%20passed-brightgreen)
+![unit and widget tests](https://img.shields.io/badge/unit%20%2B%20widget%20tests-5%2C765%20passed-brightgreen)
 ![real phone suite](https://img.shields.io/badge/real%20phone%20suite-33%2F33%20passed-brightgreen)
 ![golden tests](https://img.shields.io/badge/golden%20baselines-46-blue)
 
-Latest local run of the unit and widget tests: **2026-12-14**, 5,627 tests, 5,627 passed, 0 failed, 0 skipped.
+Latest local run of the unit and widget tests: **2026-12-15**, 5,765 tests, 5,765 passed, 0 failed, 0 skipped.
 
 | Layer | Tests | Passed | Failed | Time |
 |---|---:|---:|---:|---:|
-| Rules engine and player domain (pure Dart) | 2,429 | 2,429 | 0 | 41 s |
-| Android app: screens and flows (widget tests) | 2,587 | 2,587 | 0 | 324 s |
-| Design system components | 457 | 457 | 0 | 31 s |
-| Backend contract (server functions) | 111 | 111 | 0 | 4 s |
-| Audio | 43 | 43 | 0 | 4 s |
+| Rules engine and player domain (pure Dart) | 2,463 | 2,463 | 0 | 44 s |
+| Android app: screens and flows (widget tests) | 2,634 | 2,634 | 0 | 437 s |
+| Design system components | 457 | 457 | 0 | 20 s |
+| Backend contract (server functions) | 168 | 168 | 0 | 10 s |
+| Audio | 43 | 43 | 0 | 5 s |
 
 Integration suite on a real phone (the latest runs):
 
 | Date | Device | Result | Time |
 |---|---|---|---:|
+| 2026-12-15 15:13 | Samsung Galaxy A53 5G | 33 passed, 0 failed | 72.4 min |
 | 2026-12-14 00:34 | Samsung Galaxy A53 5G | 33 passed, 0 failed | 44.3 min |
 | 2026-12-13 18:12 | Samsung Galaxy A53 5G | 32 passed, 0 failed | 42.7 min |
 | 2026-12-13 00:10 | Samsung Galaxy A52s 5G (Android 14) | 32 passed, 0 failed | 41.2 min |
 | 2026-12-12 20:31 | Samsung Galaxy A52s 5G (Android 14) | 1 passed, 0 failed | 0.2 min |
-| 2026-12-12 18:40 | Samsung Galaxy A52s 5G (Android 14) | 32 passed, 0 failed | 46.4 min |
 
 Tablet and foldable round (2026-12-13, emulators): 7 of 7 passes green, 171 screens checked.
 
-Snapshot written 2026-12-14 14:16 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
+Snapshot written 2026-12-15 17:09 by the project's own export script. The full page: [mobile-game-qa dashboard](https://lattila-17.github.io/qa-engineering-portfolio/mobile-game-qa/).
 
 <!-- snapshot:end -->
 

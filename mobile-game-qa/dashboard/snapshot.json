@@ -1,29 +1,29 @@
 {
-  "generated": "2026-12-14 14:16",
+  "generated": "2026-12-15 17:09",
   "note": "Counts from a private repository. No code, test names or player data.",
   "unit": {
-    "measured": "2026-12-14",
-    "tests": 5627.0,
-    "passed": 5627.0,
+    "measured": "2026-12-15",
+    "tests": 5765.0,
+    "passed": 5765.0,
     "failed": 0.0,
     "skipped": 0.0,
-    "seconds": 404.0,
+    "seconds": 516.0,
     "layers": [
       {
         "layer": "Rules engine and player domain (pure Dart)",
-        "tests": 2429,
-        "passed": 2429,
+        "tests": 2463,
+        "passed": 2463,
         "failed": 0,
         "skipped": 0,
-        "seconds": 41
+        "seconds": 44
       },
       {
         "layer": "Android app: screens and flows (widget tests)",
-        "tests": 2587,
-        "passed": 2587,
+        "tests": 2634,
+        "passed": 2634,
         "failed": 0,
         "skipped": 0,
-        "seconds": 324
+        "seconds": 437
       },
       {
         "layer": "Design system components",
@@ -31,15 +31,15 @@
         "passed": 457,
         "failed": 0,
         "skipped": 0,
-        "seconds": 31
+        "seconds": 20
       },
       {
         "layer": "Backend contract (server functions)",
-        "tests": 111,
-        "passed": 111,
+        "tests": 168,
+        "passed": 168,
         "failed": 0,
         "skipped": 0,
-        "seconds": 4
+        "seconds": 10
       },
       {
         "layer": "Audio",
@@ -47,7 +47,7 @@
         "passed": 43,
         "failed": 0,
         "skipped": 0,
-        "seconds": 4
+        "seconds": 5
       }
     ]
   },
@@ -55,6 +55,13 @@
   "phone": {
     "suiteTests": 33,
     "runs": [
+      {
+        "date": "2026-12-15 15:13",
+        "device": "Samsung Galaxy A53 5G",
+        "passed": 33,
+        "failed": 0,
+        "minutes": 72.4
+      },
       {
         "date": "2026-12-14 00:34",
         "device": "Samsung Galaxy A53 5G",
@@ -117,13 +124,6 @@
         "passed": 32,
         "failed": 0,
         "minutes": 56.8
-      },
-      {
-        "date": "2026-12-07 08:23",
-        "device": "Samsung Galaxy A52s 5G (Android 14)",
-        "passed": 32,
-        "failed": 0,
-        "minutes": 41.0
       }
     ]
   },
